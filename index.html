@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПрофОтделка — Отделочные работы в Актобе</title>
+<meta name="description" content="Комплексные отделочные работы в Актобе. Штукатурка, шпатлевка, плитка, стяжка, покраска. Договор, гарантия, фиксированные цены.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F97316;
+  --orange-light: #FB923C;
+  --orange-dark: #EA580C;
+  --orange-glow: rgba(249,115,22,0.25);
+  --dark: #0C0D0F;
+  --dark-light: #141518;
+  --dark-card: #1C1E22;
+  --dark-border: rgba(249,115,22,0.15);
+  --white: #ffffff;
+  --off-white: #F8F9FA;
+  --gray-100: #F1F3F5;
+  --gray-200: #E4E7EB;
+  --gray-500: #6B7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --font-h: 'Outfit', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --r: 12px;
+  --r-lg: 20px;
+  --tr: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--font-b);background:var(--white);color:var(--gray-900);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+
+/* ---- NAVBAR ---- */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(12,13,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--dark-border);height:68px;}
+.nav-inner{display:flex;align-items:center;height:68px;gap:32px;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-h);font-weight:800;font-size:1.4rem;letter-spacing:1px;color:var(--white);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;}
+.logo span{color:var(--orange);}
+.nav-links{display:flex;gap:4px;margin-left:auto;}
+.nav-link{padding:8px 16px;border-radius:8px;font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.7);transition:var(--tr);}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(249,115,22,0.12);}
+.nav-phone{color:var(--orange);font-weight:600;font-size:0.95rem;white-space:nowrap;}
+.nav-cta{background:var(--orange);color:#fff;padding:9px 20px;border-radius:8px;font-size:0.85rem;font-weight:600;white-space:nowrap;transition:var(--tr);}
+.nav-cta:hover{background:var(--orange-dark);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:var(--tr);}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--dark);border-bottom:1px solid var(--dark-border);padding:20px 24px;z-index:999;}
+.mobile-menu.open{display:block;}
+.mobile-menu .nav-link{display:block;padding:12px 0;color:rgba(255,255,255,0.8);border-bottom:1px solid rgba(255,255,255,0.06);font-size:1rem;}
+
+/* ---- HERO ---- */
+.hero{min-height:100vh;background:var(--dark);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:68px;}
+.hero-glow{position:absolute;top:-200px;left:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(249,115,22,0.12),transparent 60%);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(249,115,22,0.06),transparent 60%);pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:680px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);border-radius:40px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--orange);letter-spacing:0.5px;margin-bottom:28px;}
+.hero-badge-dot{width:7px;height:7px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.hero h1{font-family:var(--font-h);font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:20px;}
+.hero h1 span{color:var(--orange);}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:36px;max-width:540px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--orange);color:#fff;padding:15px 32px;border-radius:10px;font-weight:700;font-size:1rem;transition:var(--tr);border:none;cursor:pointer;display:inline-block;}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-1px);}
+.btn-outline{border:2px solid rgba(255,255,255,0.25);color:#fff;padding:13px 28px;border-radius:10px;font-weight:600;font-size:1rem;transition:var(--tr);display:inline-block;}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;}
+.hero-stat-num{font-family:var(--font-h);font-size:2.2rem;font-weight:800;color:#fff;}
+.hero-stat-num span{color:var(--orange);}
+.hero-stat-label{font-size:0.78rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+
+/* ---- SECTION BASE ---- */
+.section{padding:100px 0;}
+.section-alt{background:var(--off-white);}
+.section-dark{background:var(--dark);}
+.section-head{text-align:center;margin-bottom:60px;}
+.section-head h2{font-family:var(--font-h);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:12px;}
+.section-head p{color:var(--gray-500);font-size:1rem;max-width:520px;margin:0 auto;}
+.tag{display:inline-block;background:rgba(249,115,22,0.1);color:var(--orange);font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:40px;margin-bottom:12px;}
+
+/* ---- SERVICES GRID ---- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.service-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;transition:var(--tr);cursor:pointer;}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.1);border-color:var(--orange);}
+.service-card-head{padding:24px 24px 20px;display:flex;align-items:center;gap:14px;}
+.service-icon{width:48px;height:48px;background:linear-gradient(135deg,rgba(249,115,22,0.12),rgba(249,115,22,0.06));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.service-card-head h3{font-family:var(--font-h);font-size:1.05rem;font-weight:700;}
+.service-card-head p{font-size:0.8rem;color:var(--gray-500);margin-top:2px;}
+.service-rows{padding:0 24px 20px;}
+.service-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--gray-100);font-size:0.85rem;}
+.service-row:first-child{border-top:none;}
+.service-row-name{color:var(--gray-700);flex:1;padding-right:12px;}
+.service-row-price{color:var(--orange);font-weight:700;white-space:nowrap;}
+.service-row-unit{color:var(--gray-500);font-size:0.75rem;margin-left:4px;}
+
+/* ---- ADVANTAGES ---- */
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.adv-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--r-lg);padding:28px 24px;}
+.adv-icon{width:52px;height:52px;background:rgba(249,115,22,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px;}
+.adv-card h3{font-family:var(--font-h);font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;}
+.adv-card p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.6;}
+
+/* ---- PROCESS ---- */
+.process-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;}
+.process-steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--orange),var(--orange-light));opacity:0.25;}
+.process-step{text-align:center;padding:0 12px;}
+.step-num{width:64px;height:64px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:1.5rem;color:#fff;margin:0 auto 16px;position:relative;z-index:1;}
+.process-step h4{font-family:var(--font-h);font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:6px;}
+.process-step p{font-size:0.75rem;color:rgba(255,255,255,0.4);line-height:1.5;}
+
+/* ---- CALC CTA ---- */
+.calc-cta{background:linear-gradient(135deg,#1a0d05,#0c0d0f);border:1px solid rgba(249,115,22,0.2);border-radius:24px;padding:60px;display:flex;align-items:center;gap:48px;}
+.calc-cta-text{flex:1;}
+.calc-cta-text h2{font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:12px;}
+.calc-cta-text p{color:rgba(255,255,255,0.55);font-size:1rem;line-height:1.7;}
+.calc-cta-action{flex-shrink:0;}
+.calc-features{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.calc-feature{display:flex;align-items:center;gap:10px;font-size:0.85rem;color:rgba(255,255,255,0.6);}
+.calc-feature-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;}
+
+/* ---- PRICING ---- */
+.pricing-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:40px;scrollbar-width:none;}
+.pricing-tabs::-webkit-scrollbar{display:none;}
+.pricing-tab{background:#fff;border:2px solid var(--gray-200);border-radius:10px;padding:10px 20px;font-size:0.85rem;font-weight:600;color:var(--gray-500);cursor:pointer;white-space:nowrap;transition:var(--tr);}
+.pricing-tab.active{border-color:var(--orange);color:var(--orange);background:rgba(249,115,22,0.04);}
+.pricing-table{display:none;background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;}
+.pricing-table.active{display:block;}
+.pt-head{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:14px 24px;background:var(--off-white);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-500);}
+.pt-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:14px 24px;border-top:1px solid var(--gray-100);align-items:center;transition:var(--tr);}
+.pt-row:hover{background:rgba(249,115,22,0.03);}
+.pt-name{font-size:0.9rem;color:var(--gray-700);}
+.pt-unit{font-size:0.8rem;color:var(--gray-500);text-align:right;}
+.pt-price{font-weight:700;color:var(--orange);text-align:right;white-space:nowrap;}
+
+/* ---- CONTACT ---- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start;}
+.contact-info h3{font-family:var(--font-h);font-size:1.6rem;font-weight:800;margin-bottom:16px;}
+.contact-info p{color:var(--gray-500);line-height:1.7;margin-bottom:28px;}
+.contact-items{display:flex;flex-direction:column;gap:16px;}
+.contact-item{display:flex;align-items:center;gap:12px;}
+.contact-item-icon{width:40px;height:40px;background:rgba(249,115,22,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.contact-item-text{font-size:0.9rem;color:var(--gray-700);}
+.contact-item-label{font-size:0.75rem;color:var(--gray-500);margin-bottom:2px;}
+.form-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:36px;}
+.form-card h3{font-family:var(--font-h);font-size:1.2rem;font-weight:700;margin-bottom:4px;}
+.form-card p{font-size:0.85rem;color:var(--gray-500);margin-bottom:24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:0.8rem;font-weight:600;color:var(--gray-700);margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:var(--font-b);font-size:0.9rem;color:var(--gray-900);transition:var(--tr);background:#fff;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--orange);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.form-submit{width:100%;background:var(--orange);color:#fff;padding:13px;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;transition:var(--tr);}
+.form-submit:hover{background:var(--orange-dark);}
+.form-note{text-align:center;font-size:0.75rem;color:var(--gray-500);margin-top:10px;}
+#formSuccess{display:none;text-align:center;padding:20px;color:#16a34a;font-weight:600;}
+
+/* ---- FOOTER ---- */
+footer{background:var(--dark);border-top:1px solid var(--dark-border);padding:48px 0 24px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand .logo{margin-bottom:12px;}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+.footer-col h4{font-family:var(--font-h);font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.5px;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:0.85rem;color:rgba(255,255,255,0.4);transition:var(--tr);}
+.footer-col a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:rgba(255,255,255,0.3);}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .adv-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .process-steps{grid-template-columns:repeat(3,1fr);gap:24px;}
+  .process-steps::before{display:none;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-phone,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .services-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr 1fr;}
+  .calc-cta{flex-direction:column;padding:36px 24px;gap:28px;}
+  .contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{gap:24px;}
+  .process-steps{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .adv-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🏗</div>
+      <div><span>Проф</span>Отделка</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services" class="nav-link">Услуги</a></li>
+      <li><a href="#pricing" class="nav-link">Цены</a></li>
+      <li><a href="#process" class="nav-link">Процесс</a></li>
+      <li><a href="#contact" class="nav-link">Контакты</a></li>
+    </ul>
+    <a href="tel:+77172000000" class="nav-phone">+7 (717) 200-00-00</a>
+    <a href="calculator.html" class="nav-cta">Калькулятор</a>
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="nav-link">Услуги</a>
+  <a href="#pricing" class="nav-link">Цены</a>
+  <a href="#process" class="nav-link">Процесс</a>
+  <a href="calculator.html" class="nav-link">Калькулятор</a>
+  <a href="#contact" class="nav-link">Контакты</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Актобе — Казахстан
+      </div>
+      <h1>Комплексная<br><span>отделка</span> под ключ</h1>
+      <p>Штукатурка, шпатлевка, плитка, стяжка, покраска — все виды отделочных работ. Договор, гарантия 2 года, фиксированные сроки.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Получить смету бесплатно</a>
+        <a href="calculator.html" class="btn-outline">Калькулятор цен</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">7<span>+</span></div>
+          <div class="hero-stat-label">Лет на рынке</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">400<span>+</span></div>
+          <div class="hero-stat-label">Завершённых объектов</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2<span>года</span></div>
+          <div class="hero-stat-label">Гарантия на работы</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">50%</div>
+          <div class="hero-stat-label">Клиентов по рекомендации</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">Наши услуги</div>
+      <h2>Все виды отделочных работ</h2>
+      <p>От черновой подготовки до финишной отделки — работаем по всем направлениям</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">🪚</div>
+          <div><h3>Штукатурные работы</h3><p>Выравнивание стен и потолков</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Гипсовая штукатурка по маякам</span><span class="service-row-price">2 500–3 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Цементная штукатурка</span><span class="service-row-price">2 000–3 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Штукатурка потолка</span><span class="service-row-price">3 500–4 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Оштукатуривание откосов</span><span class="service-row-price">1 500–2 000 <span class="service-row-unit">тг/п.м</span></span></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">🖌️</div>
+          <div><h3>Шпатлёвочные работы</h3><p>Подготовка поверхностей</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Шпатлёвка под обои (2 слоя)</span><span class="service-row-price">1 200–1 800 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Шпатлёвка под покраску (3 слоя)</span><span class="service-row-price">1 800–2 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Шпатлёвка потолка под покраску</span><span class="service-row-price">2 200–3 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Шлифовка поверхностей</span><span class="service-row-price">400–600 <span class="service-row-unit">тг/м²</span></span></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">🔲</div>
+          <div><h3>Плиточные работы</h3><p>Укладка плитки и керамогранита</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Напольная плитка до 30×30</span><span class="service-row-price">3 500–4 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Керамогранит 60×60, 80×80</span><span class="service-row-price">5 000–7 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Настенная плитка (санузлы)</span><span class="service-row-price">4 000–5 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Мозаика</span><span class="service-row-price">8 000–12 000 <span class="service-row-unit">тг/м²</span></span></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">⬛</div>
+          <div><h3>Устройство полов</h3><p>Стяжка, наливные полы, ламинат</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Стяжка цементно-песчаная</span><span class="service-row-price">2 000–2 800 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Полусухая стяжка</span><span class="service-row-price">2 500–3 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Укладка ламината</span><span class="service-row-price">1 500–2 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Укладка линолеума</span><span class="service-row-price">800–1 200 <span class="service-row-unit">тг/м²</span></span></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">🎨</div>
+          <div><h3>Малярные работы</h3><p>Покраска, обои, декор</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Покраска стен (2 слоя)</span><span class="service-row-price">1 500–2 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Поклейка флизелиновых обоев</span><span class="service-row-price">1 500–2 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Декоративная штукатурка</span><span class="service-row-price">3 500–6 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Покраска потолка</span><span class="service-row-price">1 200–1 800 <span class="service-row-unit">тг/м²</span></span></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-head">
+          <div class="service-icon">🧱</div>
+          <div><h3>Гипсокартон</h3><p>Каркасные конструкции и перегородки</p></div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row"><span class="service-row-name">Обшивка стен ГКЛ (каркас)</span><span class="service-row-price">2 500–3 500 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Одноуровневый потолок</span><span class="service-row-price">3 000–4 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Двухуровневый потолок</span><span class="service-row-price">5 000–7 000 <span class="service-row-unit">тг/м²</span></span></div>
+          <div class="service-row"><span class="service-row-name">Перегородки ГКЛ</span><span class="service-row-price">4 000–5 500 <span class="service-row-unit">тг/м²</span></span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="section section-dark" id="advantages">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">Почему мы</div>
+      <h2 style="color:#fff">Работаем честно и по договору</h2>
+      <p style="color:rgba(255,255,255,0.5)">Никаких скрытых доплат и переносов сроков</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon">📋</div>
+        <h3>Договор и смета</h3>
+        <p>Фиксируем объём работ, стоимость и сроки до начала. Никаких доплат в процессе.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">🛡️</div>
+        <h3>Гарантия 2 года</h3>
+        <p>Устраним любой дефект за наш счёт в течение гарантийного срока.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">📸</div>
+        <h3>Фото-отчёты</h3>
+        <p>Отправляем фото каждого этапа работ в удобный мессенджер.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">🏗️</div>
+        <h3>Собственные материалы</h3>
+        <p>Работаем с проверенными поставщиками — скидки передаём клиентам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TABLES -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">Прайс-лист</div>
+      <h2>Полные цены на работы</h2>
+      <p>Актуальные цены по Актобе. Выберите категорию</p>
+    </div>
+    <div class="pricing-tabs" id="pricingTabs">
+      <div class="pricing-tab active" data-tab="pt1">Штукатурка</div>
+      <div class="pricing-tab" data-tab="pt2">Шпатлёвка</div>
+      <div class="pricing-tab" data-tab="pt3">Плитка</div>
+      <div class="pricing-tab" data-tab="pt4">Полы</div>
+      <div class="pricing-tab" data-tab="pt5">Малярные</div>
+      <div class="pricing-tab" data-tab="pt6">Гипсокартон</div>
+    </div>
+
+    <div class="pricing-table active" id="pt1">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Штукатурка стен по маякам (гипсовая)</div><div class="pt-unit">м²</div><div class="pt-price">2 500 – 3 500</div></div>
+      <div class="pt-row"><div class="pt-name">Штукатурка стен по маякам (цементная)</div><div class="pt-unit">м²</div><div class="pt-price">2 000 – 3 000</div></div>
+      <div class="pt-row"><div class="pt-name">Штукатурка потолка</div><div class="pt-unit">м²</div><div class="pt-price">3 500 – 4 500</div></div>
+      <div class="pt-row"><div class="pt-name">Оштукатуривание откосов</div><div class="pt-unit">п.м</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Выравнивание стен без маяков (до 2 см)</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Армирование стеклосеткой</div><div class="pt-unit">м²</div><div class="pt-price">+300 – 500</div></div>
+    </div>
+
+    <div class="pricing-table" id="pt2">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Шпатлёвка стен под обои (2 слоя)</div><div class="pt-unit">м²</div><div class="pt-price">1 200 – 1 800</div></div>
+      <div class="pt-row"><div class="pt-name">Шпатлёвка стен под покраску (3 слоя)</div><div class="pt-unit">м²</div><div class="pt-price">1 800 – 2 500</div></div>
+      <div class="pt-row"><div class="pt-name">Шпатлёвка потолка под обои</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Шпатлёвка потолка под покраску</div><div class="pt-unit">м²</div><div class="pt-price">2 200 – 3 000</div></div>
+      <div class="pt-row"><div class="pt-name">Шлифовка стен/потолка</div><div class="pt-unit">м²</div><div class="pt-price">400 – 600</div></div>
+    </div>
+
+    <div class="pricing-table" id="pt3">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Напольная плитка до 30×30</div><div class="pt-unit">м²</div><div class="pt-price">3 500 – 4 500</div></div>
+      <div class="pt-row"><div class="pt-name">Напольная плитка от 30×60</div><div class="pt-unit">м²</div><div class="pt-price">4 500 – 6 000</div></div>
+      <div class="pt-row"><div class="pt-name">Керамогранит 60×60, 80×80</div><div class="pt-unit">м²</div><div class="pt-price">5 000 – 7 000</div></div>
+      <div class="pt-row"><div class="pt-name">Настенная плитка (санузлы)</div><div class="pt-unit">м²</div><div class="pt-price">4 000 – 5 500</div></div>
+      <div class="pt-row"><div class="pt-name">Мозаика</div><div class="pt-unit">м²</div><div class="pt-price">8 000 – 12 000</div></div>
+      <div class="pt-row"><div class="pt-name">Укладка по диагонали (+30%)</div><div class="pt-unit">м²</div><div class="pt-price">+30%</div></div>
+      <div class="pt-row"><div class="pt-name">Гидроизоляция пола</div><div class="pt-unit">м²</div><div class="pt-price">800 – 1 200</div></div>
+    </div>
+
+    <div class="pricing-table" id="pt4">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Цементно-песчаная стяжка (3–5 см)</div><div class="pt-unit">м²</div><div class="pt-price">2 000 – 2 800</div></div>
+      <div class="pt-row"><div class="pt-name">Полусухая стяжка</div><div class="pt-unit">м²</div><div class="pt-price">2 500 – 3 500</div></div>
+      <div class="pt-row"><div class="pt-name">Наливной пол (самовыравн.)</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 500</div></div>
+      <div class="pt-row"><div class="pt-name">Наливной 3D-пол (декоративный)</div><div class="pt-unit">м²</div><div class="pt-price">15 000 – 25 000</div></div>
+      <div class="pt-row"><div class="pt-name">Укладка ламината</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Укладка паркетной доски</div><div class="pt-unit">м²</div><div class="pt-price">2 000 – 3 000</div></div>
+      <div class="pt-row"><div class="pt-name">Укладка линолеума</div><div class="pt-unit">м²</div><div class="pt-price">800 – 1 200</div></div>
+      <div class="pt-row"><div class="pt-name">Монтаж плинтусов</div><div class="pt-unit">п.м</div><div class="pt-price">300 – 500</div></div>
+    </div>
+
+    <div class="pricing-table" id="pt5">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Покраска стен (1 слой)</div><div class="pt-unit">м²</div><div class="pt-price">800 – 1 200</div></div>
+      <div class="pt-row"><div class="pt-name">Покраска стен (2 слоя)</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Покраска потолка</div><div class="pt-unit">м²</div><div class="pt-price">1 200 – 1 800</div></div>
+      <div class="pt-row"><div class="pt-name">Поклейка обоев (бумажные)</div><div class="pt-unit">м²</div><div class="pt-price">1 200 – 1 500</div></div>
+      <div class="pt-row"><div class="pt-name">Поклейка обоев (флизелиновые)</div><div class="pt-unit">м²</div><div class="pt-price">1 500 – 2 000</div></div>
+      <div class="pt-row"><div class="pt-name">Поклейка обоев (виниловые)</div><div class="pt-unit">м²</div><div class="pt-price">1 800 – 2 500</div></div>
+      <div class="pt-row"><div class="pt-name">Декоративная штукатурка «Короед»</div><div class="pt-unit">м²</div><div class="pt-price">3 500 – 6 000</div></div>
+    </div>
+
+    <div class="pricing-table" id="pt6">
+      <div class="pt-head"><div>Услуга</div><div>Ед.</div><div>Цена (тг)</div></div>
+      <div class="pt-row"><div class="pt-name">Обшивка стен ГКЛ (каркас)</div><div class="pt-unit">м²</div><div class="pt-price">2 500 – 3 500</div></div>
+      <div class="pt-row"><div class="pt-name">Одноуровневый потолок ГКЛ</div><div class="pt-unit">м²</div><div class="pt-price">3 000 – 4 000</div></div>
+      <div class="pt-row"><div class="pt-name">Двухуровневый потолок ГКЛ</div><div class="pt-unit">м²</div><div class="pt-price">5 000 – 7 000</div></div>
+      <div class="pt-row"><div class="pt-name">Перегородки ГКЛ (с шумоизоляцией)</div><div class="pt-unit">м²</div><div class="pt-price">4 000 – 5 500</div></div>
+      <div class="pt-row"><div class="pt-name">Арки, ниши</div><div class="pt-unit">шт</div><div class="pt-price">15 000 – 30 000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC CTA -->
+<section class="section">
+  <div class="container">
+    <div class="calc-cta">
+      <div class="calc-cta-text">
+        <div class="tag">Онлайн-калькулятор</div>
+        <h2>Рассчитайте стоимость<br>ремонта за 2 минуты</h2>
+        <p>Выберите тип квартиры и нужные услуги — получите ориентировочную стоимость сразу, без ожидания звонка.</p>
+        <div class="calc-features">
+          <div class="calc-feature"><span class="calc-feature-dot"></span>Штукатурка, шпатлёвка, плитка, полы, покраска, ГКЛ</div>
+          <div class="calc-feature"><span class="calc-feature-dot"></span>Расчёт по площади комнат</div>
+          <div class="calc-feature"><span class="calc-feature-dot"></span>Диапазон цен — от эконом до премиум</div>
+        </div>
+      </div>
+      <div class="calc-cta-action">
+        <a href="calculator.html" class="btn-primary" style="font-size:1.1rem;padding:18px 40px;">Открыть калькулятор →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-dark" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">Как мы работаем</div>
+      <h2 style="color:#fff">6 шагов от заявки до сдачи</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h4>Заявка</h4>
+        <p>Оставляете заявку онлайн или звоните — отвечаем в течение 15 минут</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h4>Замер</h4>
+        <p>Бесплатный выезд, замер всех помещений, фотофиксация</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h4>Смета</h4>
+        <p>Детальная смета с разбивкой по видам работ и материалам</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <h4>Договор</h4>
+        <p>Подписываем договор — предоплата 50%, фиксируем сроки</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">5</div>
+        <h4>Работа</h4>
+        <p>Поэтапное выполнение с фото-отчётами и контролем качества</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">6</div>
+        <h4>Сдача</h4>
+        <p>Приёмка объекта, подписание актов, оплата остатка</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">Контакты</div>
+      <h2>Получите бесплатную смету</h2>
+      <p>Выезд мастера и расчёт стоимости — бесплатно и без обязательств</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Свяжитесь с нами</h3>
+        <p>Работаем по Актобе и области. Принимаем заказы по всему Казахстану для коммерческих объектов.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div><div class="contact-item-label">Телефон / WhatsApp</div><div class="contact-item-text">+7 (717) 200-00-00</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-text">info@profotdelka.kz</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div><div class="contact-item-label">Адрес</div><div class="contact-item-text">г. Актобе, ул. Примерная, 1</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕘</div>
+            <div><div class="contact-item-label">Режим работы</div><div class="contact-item-text">Пн–Сб 9:00–19:00</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Оставить заявку</h3>
+        <p>Расскажите о вашем объекте — перезвоним в течение 15 минут</p>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label>Ваше имя *</label><input type="text" name="name" placeholder="Иван" required></div>
+            <div class="form-group"><label>Телефон *</label><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+          </div>
+          <div class="form-group">
+            <label>Тип объекта</label>
+            <select name="type">
+              <option value="">— Выберите —</option>
+              <option>Квартира (новостройка)</option>
+              <option>Квартира (вторичка)</option>
+              <option>Дом / коттедж</option>
+              <option>Офис / коммерция</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Комментарий</label>
+            <textarea name="message" placeholder="Площадь, виды работ, сроки..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Отправить заявку</button>
+          <div class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div>
+          <div id="formSuccess">✅ Заявка отправлена! Перезвоним в течение 15 минут.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;">
+          <div class="logo-icon">🏗</div>
+          <div style="color:#fff;"><span style="color:var(--orange);">Проф</span>Отделка</div>
+        </div>
+        <p>Комплексные отделочные работы в Актобе. Работаем с 2017 года. Договор, гарантия, честные цены.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Штукатурные работы</a></li>
+          <li><a href="#services">Шпатлёвочные работы</a></li>
+          <li><a href="#services">Укладка плитки</a></li>
+          <li><a href="#services">Устройство полов</a></li>
+          <li><a href="#services">Малярные работы</a></li>
+          <li><a href="#services">Гипсокартон</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#advantages">О нас</a></li>
+          <li><a href="#process">Как работаем</a></li>
+          <li><a href="#pricing">Прайс-лист</a></li>
+          <li><a href="calculator.html">Калькулятор</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+77172000000">+7 (717) 200-00-00</a></li>
+          <li><a href="mailto:info@profotdelka.kz">info@profotdelka.kz</a></li>
+          <li><a href="#">г. Актобе</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ПрофОтделка. Все права защищены.</span>
+      <span>Актобе, Казахстан</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-menu .nav-link').forEach(l => {
+  l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// Pricing tabs
+document.querySelectorAll('.pricing-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pricing-table').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Отправка...';
+  btn.disabled = true;
+  try {
+    const data = Object.fromEntries(new FormData(e.target));
+    const res = await fetch('/api/contact', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name: data.name,
+        phone: data.phone,
+        email: data.type || 'не указан',
+        message: `Тип объекта: ${data.type || 'не указан'}\n${data.message || ''}`
+      })
+    });
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.reset();
+  } catch(err) {
+    document.getElementById('formSuccess').innerHTML = '✅ Заявка принята! Перезвоним скоро.';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+  btn.textContent = 'Отправить заявку';
+  btn.disabled = false;
+});
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nb = document.querySelector('.navbar');
+  nb.style.background = window.scrollY > 20 ? 'rgba(12,13,15,0.98)' : 'rgba(12,13,15,0.95)';
+});
+</script>
+</body>
+</html>

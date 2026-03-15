@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПрофОтделка — Калькулятор ремонта</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#F97316;--od:#EA580C;--bg:#0c0f0d;--c1:#141618;--c2:#1c1e21;--c3:#252830;
+  --t1:#f4f4f5;--t2:rgba(244,244,245,.55);--t3:rgba(244,244,245,.22);--green:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(12,15,13,.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(249,115,22,.18);height:56px;display:flex;align-items:center;padding:0 24px;gap:12px;}
+.logo{font-family:'Bebas Neue';font-size:1.5rem;letter-spacing:3px;}
+.logo em{color:var(--o);font-style:normal;}
+.htag{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--o);
+  border:1px solid rgba(249,115,22,.3);padding:3px 10px;border-radius:20px;}
+.hback{margin-left:auto;font-size:.78rem;color:var(--t2);border:1px solid rgba(255,255,255,.1);
+  padding:5px 13px;border-radius:7px;transition:.2s;}
+.hback:hover{color:#fff;border-color:var(--o);}
+
+/* PROGRESS BAR */
+.progress-wrap{background:var(--c1);border-bottom:1px solid rgba(249,115,22,.1);}
+.progress-inner{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;gap:0;align-items:center;}
+.prog-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;cursor:pointer;}
+.prog-step::after{content:'';position:absolute;top:13px;left:50%;right:-50%;height:2px;
+  background:rgba(249,115,22,.15);z-index:0;}
+.prog-step:last-child::after{display:none;}
+.prog-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue';font-size:.9rem;letter-spacing:1px;position:relative;z-index:1;
+  transition:.3s;border:2px solid rgba(249,115,22,.2);color:var(--t3);background:var(--c2);}
+.prog-step.done .prog-circle{background:var(--green);border-color:var(--green);color:#fff;}
+.prog-step.active .prog-circle{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 0 12px rgba(249,115,22,.4);}
+.prog-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);transition:.3s;}
+.prog-step.active .prog-label,.prog-step.done .prog-label{color:var(--t2);}
+
+/* MAIN */
+.page{max-width:860px;margin:0 auto;padding:28px 24px 80px;}
+
+/* STEP SCREENS */
+.screen{display:none;animation:fadeIn .25s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.screen-title{font-family:'Bebas Neue';font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:3px;margin-bottom:6px;}
+.screen-title em{color:var(--o);font-style:normal;}
+.screen-sub{font-size:.85rem;color:var(--t2);margin-bottom:28px;line-height:1.6;}
+
+/* ROOM SELECTION GRID */
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.room-toggle{background:var(--c1);border:2px solid rgba(249,115,22,.1);border-radius:14px;
+  padding:20px 14px;text-align:center;cursor:pointer;transition:all .2s;user-select:none;}
+.room-toggle:hover{border-color:rgba(249,115,22,.3);background:rgba(249,115,22,.03);}
+.room-toggle.sel{border-color:var(--o);background:rgba(249,115,22,.07);}
+.room-toggle.sel .rt-check{background:var(--o);border-color:var(--o);}
+.rt-icon{font-size:2rem;margin-bottom:8px;}
+.rt-name{font-family:'Bebas Neue';font-size:1rem;letter-spacing:1.5px;display:block;margin-bottom:4px;}
+.rt-hint{font-size:.7rem;color:var(--t2);}
+.room-toggle.sel .rt-name{color:var(--o);}
+.rt-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(249,115,22,.25);
+  display:flex;align-items:center;justify-content:center;margin:10px auto 0;transition:.2s;font-size:.7rem;}
+
+/* DIMENSIONS CARDS */
+.dim-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.dim-card{background:var(--c1);border:1px solid rgba(249,115,22,.12);border-radius:14px;padding:20px 22px;}
+.dim-card-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.dim-card-icon{font-size:1.4rem;}
+.dim-card-name{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:1.5px;}
+.dim-card-name em{color:var(--o);font-style:normal;}
+.dim-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.dim-inp{background:var(--c2);border-radius:10px;padding:12px 14px;}
+.dim-inp label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--t2);margin-bottom:6px;}
+.dim-inp-row{display:flex;align-items:center;gap:6px;}
+.dim-inp input{background:var(--c3);border:1.5px solid rgba(249,115,22,.15);border-radius:7px;
+  color:var(--t1);font-family:'Raleway';font-size:1rem;font-weight:700;padding:7px 10px;
+  width:100%;transition:.2s;}
+.dim-inp input:focus{outline:none;border-color:var(--o);}
+.dim-unit{font-size:.72rem;color:var(--t3);white-space:nowrap;}
+.dim-result{margin-top:12px;padding:10px 14px;background:rgba(249,115,22,.06);border-radius:8px;
+  font-size:.78rem;color:var(--t2);display:flex;gap:16px;flex-wrap:wrap;}
+.dim-result span{color:var(--o);font-weight:700;}
+
+/* SERVICES SELECTION */
+.svc-section{margin-bottom:20px;}
+.svc-section-title{font-family:'Bebas Neue';font-size:.9rem;letter-spacing:2px;color:var(--o);
+  padding:10px 0 8px;border-bottom:1px solid rgba(249,115,22,.15);margin-bottom:10px;}
+.svc-room-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--t3);padding:14px 0 6px;}
+.svc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.svc-card{background:var(--c1);border:2px solid rgba(249,115,22,.08);border-radius:12px;
+  padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px;user-select:none;}
+.svc-card:hover{border-color:rgba(249,115,22,.3);background:rgba(249,115,22,.03);}
+.svc-card.sel{border-color:var(--o);background:rgba(249,115,22,.06);}
+.sc-check{width:22px;height:22px;border:1.5px solid rgba(249,115,22,.3);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;font-size:.8rem;}
+.svc-card.sel .sc-check{background:var(--o);border-color:var(--o);}
+.sc-check-icon{display:none;color:#fff;font-weight:700;}
+.svc-card.sel .sc-check-icon{display:block;}
+.sc-info{flex:1;min-width:0;}
+.sc-name{font-size:.83rem;font-weight:600;line-height:1.3;margin-bottom:3px;}
+.sc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sc-area{font-size:.7rem;color:var(--t2);}
+.sc-price{font-size:.72rem;color:var(--o);font-weight:700;}
+.sc-total{font-size:.78rem;font-weight:700;color:var(--t1);white-space:nowrap;flex-shrink:0;}
+.svc-card:not(.sel) .sc-total{color:var(--t3);}
+
+/* SUMMARY SCREEN */
+.summary-grid{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start;}
+.sum-items{display:flex;flex-direction:column;gap:8px;}
+.sum-room-block{background:var(--c1);border:1px solid rgba(249,115,22,.12);border-radius:14px;overflow:hidden;}
+.sum-room-head{padding:14px 18px;background:rgba(249,115,22,.07);display:flex;align-items:center;
+  gap:10px;font-family:'Bebas Neue';font-size:1rem;letter-spacing:1.5px;}
+.sum-room-head em{color:var(--o);font-style:normal;margin-left:auto;font-size:.85rem;}
+.sum-svc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;
+  border-top:1px solid rgba(255,255,255,.04);gap:12px;}
+.sum-svc-name{font-size:.8rem;color:var(--t2);}
+.sum-svc-calc{font-size:.72rem;color:var(--t3);margin-top:1px;}
+.sum-svc-price{font-size:.82rem;font-weight:700;color:var(--o);white-space:nowrap;}
+.total-card{background:var(--c1);border:1px solid rgba(249,115,22,.2);border-radius:14px;
+  padding:22px;position:sticky;top:72px;}
+.total-card-title{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:2px;margin-bottom:16px;}
+.total-card-title span{color:var(--o);}
+.total-box{background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(249,115,22,.03));
+  border:1px solid rgba(249,115,22,.2);border-radius:10px;padding:16px;text-align:center;margin-bottom:14px;}
+.total-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;color:var(--t2);margin-bottom:4px;}
+.total-from{font-family:'Bebas Neue';font-size:1rem;color:var(--t2);}
+.total-mid{font-family:'Bebas Neue';font-size:2rem;letter-spacing:2px;line-height:1;}
+.total-mid span{color:var(--o);}
+.total-to{font-family:'Bebas Neue';font-size:1rem;color:var(--t2);}
+.total-note{font-size:.65rem;color:var(--t3);margin-top:8px;line-height:1.4;}
+.btn-order{display:block;width:100%;background:var(--o);color:#fff;font-family:'Raleway';
+  font-weight:700;font-size:.9rem;padding:13px;border:none;border-radius:9px;cursor:pointer;
+  transition:.2s;text-align:center;margin-bottom:8px;}
+.btn-order:hover{background:var(--od);}
+
+/* NAV BUTTONS */
+.nav-btns{display:flex;gap:12px;margin-top:28px;}
+.btn-next{background:var(--o);color:#fff;font-family:'Raleway';font-weight:700;font-size:.95rem;
+  padding:13px 32px;border:none;border-radius:10px;cursor:pointer;transition:.2s;display:flex;
+  align-items:center;gap:8px;}
+.btn-next:hover{background:var(--od);}
+.btn-next:disabled{background:rgba(249,115,22,.3);cursor:not-allowed;}
+.btn-back{background:transparent;color:var(--t2);font-family:'Raleway';font-weight:600;font-size:.9rem;
+  padding:13px 24px;border:1px solid rgba(255,255,255,.1);border-radius:10px;cursor:pointer;transition:.2s;}
+.btn-back:hover{color:#fff;border-color:rgba(255,255,255,.25);}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;
+  align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--c1);border:1px solid rgba(249,115,22,.2);border-radius:18px;
+  padding:30px;width:100%;max-width:420px;position:relative;}
+.modal h3{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:2px;margin-bottom:3px;}
+.modal h3 em{color:var(--o);font-style:normal;}
+.modal-sub{font-size:.78rem;color:var(--t2);margin-bottom:18px;}
+.mf{margin-bottom:12px;}
+.mf label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.5px;color:var(--t2);margin-bottom:5px;}
+.mf input,.mf textarea{width:100%;background:var(--c2);border:1px solid rgba(249,115,22,.15);
+  border-radius:8px;color:var(--t1);font-family:'Raleway';font-size:.88rem;padding:9px 13px;transition:.2s;}
+.mf input:focus,.mf textarea:focus{outline:none;border-color:var(--o);}
+.mf textarea{min-height:60px;resize:vertical;}
+.m-submit{width:100%;background:var(--o);color:#fff;font-family:'Raleway';font-weight:700;
+  font-size:.95rem;padding:12px;border:none;border-radius:8px;cursor:pointer;transition:.2s;}
+.m-submit:hover{background:var(--od);}
+.m-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--t2);cursor:pointer;font-size:1.1rem;}
+#mSuccess{display:none;text-align:center;padding:16px 0;color:var(--green);font-weight:600;}
+
+@media(max-width:680px){
+  .rooms-grid{grid-template-columns:repeat(2,1fr);}
+  .dim-inputs{grid-template-columns:1fr 1fr;}
+  .svc-cards{grid-template-columns:1fr;}
+  .summary-grid{grid-template-columns:1fr;}
+  .nav-btns{flex-direction:column-reverse;}
+  .btn-next,.btn-back{width:100%;justify-content:center;}
+}
+@media(max-width:400px){.rooms-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo"><em>Проф</em>Отделка</a>
+  <span class="htag">Калькулятор</span>
+  <a href="index.html" class="hback">← На сайт</a>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner" id="progressBar">
+    <div class="prog-step active" data-s="1">
+      <div class="prog-circle">1</div>
+      <div class="prog-label">Комнаты</div>
+    </div>
+    <div class="prog-step" data-s="2">
+      <div class="prog-circle">2</div>
+      <div class="prog-label">Размеры</div>
+    </div>
+    <div class="prog-step" data-s="3">
+      <div class="prog-circle">3</div>
+      <div class="prog-label">Работы</div>
+    </div>
+    <div class="prog-step" data-s="4">
+      <div class="prog-circle">4</div>
+      <div class="prog-label">Итог</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- STEP 1: Выбор комнат -->
+  <div class="screen active" id="screen1">
+    <div class="screen-title">Какие <em>комнаты</em> нужно отделать?</div>
+    <div class="screen-sub">Выберите все помещения вашей квартиры. Это нужно для точного расчёта.</div>
+    <div class="rooms-grid" id="roomsGrid">
+      <div class="room-toggle" data-room="living">
+        <div class="rt-icon">🛋️</div>
+        <span class="rt-name">Гостиная</span>
+        <div class="rt-hint">Зал / общая комната</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="bedroom">
+        <div class="rt-icon">🛏️</div>
+        <span class="rt-name">Спальня</span>
+        <div class="rt-hint">Можно добавить несколько</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="kitchen">
+        <div class="rt-icon">🍳</div>
+        <span class="rt-name">Кухня</span>
+        <div class="rt-hint">Кухня / кухня-гостиная</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="bathroom">
+        <div class="rt-icon">🚿</div>
+        <span class="rt-name">Ванная</span>
+        <div class="rt-hint">Совместная / раздельная</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="toilet">
+        <div class="rt-icon">🚽</div>
+        <span class="rt-name">Туалет</span>
+        <div class="rt-hint">Отдельный санузел</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="hallway">
+        <div class="rt-icon">🚪</div>
+        <span class="rt-name">Прихожая</span>
+        <div class="rt-hint">Коридор / холл</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="balcony">
+        <div class="rt-icon">🌿</div>
+        <span class="rt-name">Балкон</span>
+        <div class="rt-hint">Балкон / лоджия</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="office">
+        <div class="rt-icon">💼</div>
+        <span class="rt-name">Кабинет</span>
+        <div class="rt-hint">Рабочий кабинет</div>
+        <div class="rt-check"></div>
+      </div>
+      <div class="room-toggle" data-room="childroom">
+        <div class="rt-icon">🎒</div>
+        <span class="rt-name">Детская</span>
+        <div class="rt-hint">Детская комната</div>
+        <div class="rt-check"></div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-next" id="btn1next">Далее: размеры →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Размеры -->
+  <div class="screen" id="screen2">
+    <div class="screen-title">Укажите <em>размеры</em> комнат</div>
+    <div class="screen-sub">Введите длину, ширину и высоту потолков. Площади рассчитаются автоматически.</div>
+    <div class="dim-cards" id="dimCards"></div>
+    <div class="nav-btns">
+      <button class="btn-next" id="btn2next">Далее: выбрать работы →</button>
+      <button class="btn-back" onclick="goStep(1)">← Назад</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Выбор работ -->
+  <div class="screen" id="screen3">
+    <div class="screen-title">Выберите <em>работы</em></div>
+    <div class="screen-sub">Нажмите на нужные услуги — стоимость рассчитывается автоматически по вашим размерам.</div>
+    <div id="svcSections"></div>
+    <div class="nav-btns">
+      <button class="btn-next" id="btn3next">Посмотреть итог →</button>
+      <button class="btn-back" onclick="goStep(2)">← Назад</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Итог -->
+  <div class="screen" id="screen4">
+    <div class="screen-title">Ваша <em>смета</em></div>
+    <div class="screen-sub">Ориентировочная стоимость выбранных работ. Точная цена — после бесплатного замера.</div>
+    <div class="summary-grid">
+      <div class="sum-items" id="sumItems"></div>
+      <div class="total-card">
+        <div class="total-card-title">Итого по <span>смете</span></div>
+        <div class="total-box">
+          <div class="total-lbl">Стоимость работ</div>
+          <div class="total-from" id="s4from"></div>
+          <div class="total-mid" id="s4mid"><span>0</span> ₸</div>
+          <div class="total-to" id="s4to"></div>
+          <div class="total-note">Без стоимости материалов.<br>Точная цена — после выезда мастера.</div>
+        </div>
+        <button class="btn-order" id="btnOrder">Оставить заявку →</button>
+        <div class="nav-btns" style="margin-top:0;">
+          <button class="btn-back" style="width:100%;text-align:center;" onclick="goStep(3)">← Изменить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="m-close" id="mClose">✕</button>
+    <h3>Оставить <em>заявку</em></h3>
+    <div class="modal-sub">Бесплатный замер и точная смета в течение 1 дня</div>
+    <div id="mForm">
+      <div class="mf"><label>Имя *</label><input type="text" id="mfName" placeholder="Ваше имя"></div>
+      <div class="mf"><label>Телефон *</label><input type="tel" id="mfPhone" placeholder="+7 (___) ___-__-__"></div>
+      <div class="mf"><label>Комментарий</label><textarea id="mfNote" placeholder="Адрес, пожелания..."></textarea></div>
+      <button class="m-submit" id="mSubmit">Отправить заявку</button>
+    </div>
+    <div id="mSuccess">✅ Заявка принята! Перезвоним в течение 15 минут.</div>
+  </div>
+</div>
+
+<script>
+// ===== ROOM CONFIG =====
+const ROOM_NAMES = {
+  living:'Гостиная', bedroom:'Спальня', kitchen:'Кухня',
+  bathroom:'Ванная', toilet:'Туалет', hallway:'Прихожая',
+  balcony:'Балкон', office:'Кабинет', childroom:'Детская'
+};
+const ROOM_ICONS = {
+  living:'🛋️', bedroom:'🛏️', kitchen:'🍳',
+  bathroom:'🚿', toilet:'🚽', hallway:'🚪',
+  balcony:'🌿', office:'💼', childroom:'🎒'
+};
+const ROOM_DEFAULTS = {
+  living:{l:5,w:4,h:2.7}, bedroom:{l:4,w:3.5,h:2.7}, kitchen:{l:4,w:3,h:2.7},
+  bathroom:{l:2.5,w:1.8,h:2.7}, toilet:{l:1.5,w:1,h:2.7}, hallway:{l:3,w:1.5,h:2.7},
+  balcony:{l:3.5,w:1.2,h:2.5}, office:{l:3.5,w:3,h:2.7}, childroom:{l:3.5,w:3,h:2.7}
+};
+// Services config: {id, name, areaFn(room), min, max, unit}
+// areaFn returns area in m²
+const WET = ['bathroom','toilet','kitchen'];
+const ROOM_SVCS = [
+  { id:'штук-стен',   name:'Штукатурка стен',                    area:'walls',     min:2500, max:3500 },
+  { id:'штук-потол',  name:'Штукатурка потолка',                 area:'ceil',      min:3500, max:4500 },
+  { id:'шпат-стен-об',name:'Шпатлёвка стен под обои (2 слоя)',   area:'walls',     min:1200, max:1800 },
+  { id:'шпат-стен-кр',name:'Шпатлёвка стен под покраску (3 сл)',area:'walls',     min:1800, max:2500 },
+  { id:'шпат-потол',  name:'Шпатлёвка потолка под покраску',     area:'ceil',      min:2200, max:3000 },
+  { id:'краска-стен', name:'Покраска стен (2 слоя)',              area:'walls',     min:1500, max:2000 },
+  { id:'краска-потол',name:'Покраска потолка',                    area:'ceil',      min:1200, max:1800 },
+  { id:'обои-флиз',   name:'Поклейка обоев флизелиновых',        area:'walls',     min:1500, max:2000 },
+  { id:'стяжка-цем',  name:'Цементно-песчаная стяжка (3–5 см)',   area:'floor',     min:2000, max:2800 },
+  { id:'стяжка-гипс', name:'Гипсовая стяжка (ангидритовая)',     area:'floor',     min:2500, max:3500 },
+  { id:'полусухая',   name:'Полусухая стяжка',                   area:'floor',     min:2500, max:3200 },
+  { id:'наливной',    name:'Наливной пол (самовыравнивающийся)',  area:'floor',     min:1500, max:2500 },
+  { id:'наливной-3d', name:'Наливной 3D-пол (декоративный)',     area:'floor',     min:15000,max:25000},
+  { id:'ламинат',     name:'Укладка ламината',                   area:'floor',     min:1500, max:2000 },
+  { id:'линолеум',    name:'Укладка линолеума',                   area:'floor',     min:800,  max:1200 },
+  { id:'гкл-потол',   name:'Потолок из гипсокартона',            area:'ceil',      min:3000, max:4000 },
+  { id:'гкл-стен',    name:'Стены из гипсокартона (каркас)',     area:'walls',     min:2500, max:3500 },
+  { id:'дек-штук',    name:'Декоративная штукатурка «Короед»',   area:'walls',     min:3500, max:6000 },
+];
+const WET_SVCS = [
+  { id:'плитка-пол',  name:'Укладка напольной плитки',           area:'floor',     min:3500, max:5000 },
+  { id:'плитка-стен', name:'Укладка настенной плитки',           area:'walls',     min:4000, max:5500 },
+  { id:'керамогр',    name:'Укладка керамогранита (60×60)',       area:'floor',     min:5000, max:7000 },
+  { id:'гидро',       name:'Гидроизоляция пола',                 area:'floor',     min:800,  max:1200 },
+];
+
+// ===== STATE =====
+let selectedRooms = [];
+let roomDims = {}; // {roomKey: {l, w, h}}
+let selectedSvcs = {}; // {roomKey_svcId: true}
+
+function getRoomAreas(key) {
+  const d = roomDims[key] || ROOM_DEFAULTS[key];
+  const l = parseFloat(d.l)||0, w = parseFloat(d.w)||0, h = parseFloat(d.h)||2.7;
+  const floor = l * w;
+  const perim = 2 * (l + w);
+  const walls = Math.round(perim * h * 0.85); // -15% окна/двери
+  const ceil = Math.round(floor);
+  return { floor: Math.round(floor), walls, ceil };
+}
+
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
+
+// ===== STEP NAVIGATION =====
+function goStep(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen'+n).classList.add('active');
+  document.querySelectorAll('.prog-step').forEach(s => {
+    const sn = parseInt(s.dataset.s);
+    s.classList.toggle('active', sn===n);
+    s.classList.toggle('done', sn<n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3) renderSvcs();
+  if(n===4) renderSummary();
+}
+
+// ===== STEP 1: Room selection =====
+document.querySelectorAll('.room-toggle').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('sel');
+    card.querySelector('.rt-check').textContent = card.classList.contains('sel') ? '✓' : '';
+    selectedRooms = [...document.querySelectorAll('.room-toggle.sel')].map(c => c.dataset.room);
+  });
+});
+document.getElementById('btn1next').addEventListener('click', () => {
+  if(!selectedRooms.length){ alert('Выберите хотя бы одну комнату'); return; }
+  renderDims();
+  goStep(2);
+});
+
+// ===== STEP 2: Dimensions =====
+function renderDims() {
+  const wrap = document.getElementById('dimCards');
+  wrap.innerHTML = '';
+  selectedRooms.forEach(key => {
+    const def = roomDims[key] || ROOM_DEFAULTS[key];
+    const areas = getRoomAreas(key);
+    const card = document.createElement('div');
+    card.className = 'dim-card';
+    card.innerHTML = `
+      <div class="dim-card-head">
+        <span class="dim-card-icon">${ROOM_ICONS[key]}</span>
+        <div class="dim-card-name">${ROOM_NAMES[key]}</div>
+      </div>
+      <div class="dim-inputs">
+        <div class="dim-inp">
+          <label>Длина</label>
+          <div class="dim-inp-row">
+            <input type="number" step="0.1" min="0.5" max="30" value="${def.l}" data-room="${key}" data-dim="l">
+            <span class="dim-unit">м</span>
+          </div>
+        </div>
+        <div class="dim-inp">
+          <label>Ширина</label>
+          <div class="dim-inp-row">
+            <input type="number" step="0.1" min="0.5" max="30" value="${def.w}" data-room="${key}" data-dim="w">
+            <span class="dim-unit">м</span>
+          </div>
+        </div>
+        <div class="dim-inp">
+          <label>Высота</label>
+          <div class="dim-inp-row">
+            <input type="number" step="0.1" min="2" max="6" value="${def.h}" data-room="${key}" data-dim="h">
+            <span class="dim-unit">м</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-result" id="dimres-${key}">
+        Пол: <span>${areas.floor} м²</span> · Стены: <span>${areas.walls} м²</span> · Потолок: <span>${areas.ceil} м²</span>
+      </div>`;
+    wrap.appendChild(card);
+  });
+  // bind inputs
+  wrap.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const k = inp.dataset.room, dim = inp.dataset.dim;
+      if(!roomDims[k]) roomDims[k] = {...ROOM_DEFAULTS[k]};
+      roomDims[k][dim] = parseFloat(inp.value)||0;
+      const a = getRoomAreas(k);
+      document.getElementById('dimres-'+k).innerHTML =
+        `Пол: <span>${a.floor} м²</span> · Стены: <span>${a.walls} м²</span> · Потолок: <span>${a.ceil} м²</span>`;
+    });
+  });
+}
+document.getElementById('btn2next').addEventListener('click', () => { goStep(3); });
+
+// ===== STEP 3: Services =====
+function renderSvcs() {
+  const wrap = document.getElementById('svcSections');
+  wrap.innerHTML = '';
+  selectedRooms.forEach(key => {
+    const areas = getRoomAreas(key);
+    const isWet = WET.includes(key);
+    const svcs = isWet ? [...ROOM_SVCS, ...WET_SVCS] : ROOM_SVCS;
+    const section = document.createElement('div');
+    section.className = 'svc-section';
+    section.innerHTML = `<div class="svc-section-title">${ROOM_ICONS[key]} ${ROOM_NAMES[key]} — выберите работы</div>
+      <div class="svc-cards" id="svcs-${key}"></div>`;
+    wrap.appendChild(section);
+    const grid = section.querySelector(`#svcs-${key}`);
+    svcs.forEach(svc => {
+      const a = areas[svc.area] || 0;
+      const stateKey = key+'__'+svc.id;
+      const isSel = !!selectedSvcs[stateKey];
+      const minT = a * svc.min, maxT = a * svc.max;
+      const card = document.createElement('div');
+      card.className = 'svc-card' + (isSel ? ' sel' : '');
+      card.dataset.key = stateKey;
+      card.innerHTML = `
+        <div class="sc-check"><span class="sc-check-icon">✓</span></div>
+        <div class="sc-info">
+          <div class="sc-name">${svc.name}</div>
+          <div class="sc-meta">
+            <span class="sc-area">${a} м² (${svc.area==='walls'?'стены':svc.area==='ceil'?'потолок':'пол'})</span>
+            <span class="sc-price">${fmt(svc.min)}–${fmt(svc.max)} тг/м²</span>
+          </div>
+        </div>
+        <div class="sc-total">${a>0 ? fmt(minT)+'–'+fmt(maxT)+' ₸' : '—'}</div>`;
+      card.addEventListener('click', () => {
+        card.classList.toggle('sel');
+        if(card.classList.contains('sel')) selectedSvcs[stateKey] = {svc, area:a, room:key};
+        else delete selectedSvcs[stateKey];
+      });
+      grid.appendChild(card);
+    });
+  });
+}
+document.getElementById('btn3next').addEventListener('click', () => {
+  if(!Object.keys(selectedSvcs).length){ alert('Выберите хотя бы одну услугу'); return; }
+  goStep(4);
+});
+
+// ===== STEP 4: Summary =====
+function renderSummary() {
+  const wrap = document.getElementById('sumItems');
+  wrap.innerHTML = '';
+  let totalMin=0, totalMax=0;
+  // Group by room
+  selectedRooms.forEach(key => {
+    const roomSvcs = Object.entries(selectedSvcs).filter(([k]) => k.startsWith(key+'__'));
+    if(!roomSvcs.length) return;
+    let rMin=0, rMax=0;
+    const rows = roomSvcs.map(([,v]) => {
+      const mn = v.area * v.svc.min, mx = v.area * v.svc.max;
+      rMin+=mn; rMax+=mx; totalMin+=mn; totalMax+=mx;
+      return `<div class="sum-svc-row">
+        <div><div class="sum-svc-name">${v.svc.name}</div>
+        <div class="sum-svc-calc">${v.area} м² × ${fmt(v.svc.min)}–${fmt(v.svc.max)} тг/м²</div></div>
+        <div class="sum-svc-price">${fmt(mn)}–${fmt(mx)} ₸</div>
+      </div>`;
+    }).join('');
+    wrap.innerHTML += `<div class="sum-room-block">
+      <div class="sum-room-head">${ROOM_ICONS[key]} ${ROOM_NAMES[key]}<em>${fmt(rMin)}–${fmt(rMax)} ₸</em></div>
+      ${rows}
+    </div>`;
+  });
+  const mid = Math.round((totalMin+totalMax)/2);
+  document.getElementById('s4from').textContent = 'от '+fmt(totalMin)+' ₸';
+  document.getElementById('s4mid').innerHTML = '<span>'+fmt(mid)+'</span> ₸';
+  document.getElementById('s4to').textContent = 'до '+fmt(totalMax)+' ₸';
+}
+
+// ===== MODAL =====
+document.getElementById('btnOrder').addEventListener('click', () => {
+  document.getElementById('modalBg').classList.add('open');
+});
+document.getElementById('mClose').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
+document.getElementById('modalBg').addEventListener('click', e => { if(e.target===e.currentTarget) e.currentTarget.classList.remove('open'); });
+document.getElementById('mSubmit').addEventListener('click', async () => {
+  const name = document.getElementById('mfName').value.trim();
+  const phone = document.getElementById('mfPhone').value.trim();
+  if(!name||!phone){alert('Укажите имя и телефон');return;}
+  const note = document.getElementById('mfNote').value;
+  const svcsText = Object.values(selectedSvcs).map(v =>
+    `${ROOM_NAMES[v.room]} — ${v.svc.name}: ${v.area}м² → ${fmt(v.area*v.svc.min)}–${fmt(v.area*v.svc.max)}тг`
+  ).join('\n');
+  try {
+    await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,phone,email:'-',message:`Смета из калькулятора:\n${svcsText}\n\n${note}`})});
+  } catch(e){}
+  document.getElementById('mForm').style.display='none';
+  document.getElementById('mSuccess').style.display='block';
+});
+</script>
+</body>
+</html>
